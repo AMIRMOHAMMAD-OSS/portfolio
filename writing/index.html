@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Amir Mohammad MohammadHosseini’s articles on molecular generation, crystal symmetry and the mathematics of generative models.">
+  <title>Posts and tutorials · Amir Mohammad MohammadHosseini</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      max-width: 860px;
+      margin: 52px auto 64px;
+      padding: 0 24px;
+      background: #fff;
+      color: #272727;
+      font: 16px/1.55 "Open Sans", Arial, Helvetica, sans-serif;
+    }
+    a { color: #285e91; text-underline-offset: .16em; }
+    a:hover { color: #123a60; }
+    a:focus-visible { outline: 2px solid #285e91; outline-offset: 3px; }
+    nav, .links, .meta { font-size: 14px; }
+    nav, .links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+    nav a, .links a, h2 a { text-decoration: none; }
+    nav a:hover, .links a:hover, h2 a:hover { text-decoration: underline; }
+    h1, h2 { color: #191919; line-height: 1.24; text-wrap: balance; }
+    h1 { font-size: 30px; margin: 22px 0 10px; }
+    h2 { font-size: 21px; margin: 4px 0 10px; }
+    h2 a { color: inherit; }
+    p { margin: 0 0 10px; }
+    header { margin-bottom: 26px; }
+    header p { max-width: 68ch; }
+    article {
+      display: grid;
+      grid-template-columns: 1fr 208px;
+      gap: 32px;
+      align-items: center;
+      padding: 28px 0;
+      border-top: 1px solid #d8d8d8;
+      scroll-margin-top: 20px;
+    }
+    .meta { color: #506271; margin-bottom: 6px; }
+    figure { margin: 0; }
+    svg { display: block; width: 100%; height: auto; background: #f3f8fa; border-radius: 6px; }
+    figcaption { margin-top: 6px; color: #506271; text-align: center; font-size: 13px; }
+    footer { border-top: 1px solid #d8d8d8; padding-top: 18px; }
+    @media (max-width: 650px) {
+      body { margin: 28px auto 40px; padding: 0 18px; }
+      article { grid-template-columns: 1fr; gap: 18px; padding: 22px 0; }
+      h1 { font-size: 26px; }
+      h2 { font-size: 19px; }
+      figure { width: min(212px,100%); justify-self: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Portfolio">
+      <a href="../">← Amir Mohammad MohammadHosseini</a>
+      <a href="../#research">Research</a>
+      <a href="../#other-projects">Other projects</a>
+    </nav>
+    <h1>Posts and tutorials</h1>
+    <p>I write about the mathematics behind generative models for molecules and crystals.
+      I publish shorter articles on my Substack, <a href="https://amirmmhosseini.substack.com/">AlchemiAI</a>.</p>
+  </header>
+  <main>
+    <article id="crystal-geometry" aria-labelledby="mage">
+      <div>
+        <p class="meta">Technical post · <time datetime="2026-12">December 2026</time></p>
+        <h2 id="mage"><a href="https://amirmmhosseini.substack.com/p/mage-and-crystal-geometry">MaGe and crystal geometry</a></h2>
+        <p>Two atoms in neighboring cells can represent the same site in a periodic
+          crystal. How do we express that equivalence mathematically?</p>
+        <p>Inspired by CuspAI’s introduction of MaGe, I use cesium chloride to explain
+          fractional coordinates, changes of lattice basis and the symmetries that
+          constrain where atoms can sit in a unit cell.</p>
+        <div class="links">
+          <a href="https://amirmmhosseini.substack.com/p/mage-and-crystal-geometry">Read on Substack ↗</a>
+          <a href="https://www.alphaxiv.org/pdf/2612.mage-crystal-geometry" aria-label="MaGe and crystal geometry on alphaXiv">alphaXiv PDF</a>
+        </div>
+      </div>
+      <figure>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 162" role="img" aria-labelledby="lattice-title">
+          <title id="lattice-title">Two adjacent CsCl unit cells, with cesium at the corners and chloride at each center</title>
+          <defs>
+            <g id="corners" fill="#326799" stroke="white" stroke-width="1.2">
+              <circle r="5" cx="0" cy="0"/><circle r="5" cx="68" cy="0"/><circle r="5" cx="136" cy="0"/>
+              <circle r="5" cx="0" cy="68"/><circle r="5" cx="68" cy="68"/><circle r="5" cx="136" cy="68"/>
+            </g>
+          </defs>
+          <g fill="none" stroke="#7999b5" stroke-width="1.35" stroke-linejoin="round">
+            <path d="M56 19h136v68H56z M124 19v68 M56 87l-36 29 M124 87l-36 29 M192 87l-36 29" stroke-dasharray="3 3"/>
+            <path d="M20 48l36-29h136l-36 29z M88 48l36-29 M192 19v68l-36 29V48z" fill="#e1edf6" fill-opacity=".72"/>
+            <path d="M20 48h136v68H20z M88 48v68"/>
+          </g>
+          <use href="#corners" x="56" y="19"/><use href="#corners" x="20" y="48"/>
+          <path d="M72 67.5h68" fill="none" stroke="#118278" stroke-dasharray="3 3" stroke-width="1.6"/>
+          <g fill="#118278" stroke="white" stroke-width="1.5">
+            <circle cx="72" cy="67.5" r="7"/><circle cx="140" cy="67.5" r="7"/>
+          </g>
+          <circle cx="65" cy="141" r="4" fill="#326799"/><circle cx="120" cy="141" r="5" fill="#118278"/>
+          <g font-size="13" fill="#254256"><text x="75" y="145">Cs</text><text x="131" y="145">Cl</text></g>
+        </svg>
+        <figcaption>Two adjacent CsCl unit cells</figcaption>
+      </figure>
+    </article>
+    <article id="molecular-generation" aria-labelledby="molecules">
+      <div>
+        <p class="meta">Review · <time datetime="2026-11">November 2026</time> · Revised <time datetime="2026-12">December 2026</time></p>
+        <h2 id="molecules"><a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15012838/v2">Where Geometry Enters Molecular Generation: A Mathematical Perspective</a></h2>
+        <p>Rotate the central bond of butane through a full turn and you return to
+          the same conformation. How should a generative model account for that
+          periodicity?</p>
+        <p>I use this example to trace how geometric constraints enter a model through
+          its learned operations, molecular representation, state space and training
+          objective. I compare these choices across diffusion models, flow matching
+          and other approaches to generating 3D structures.</p>
+        <div class="links">
+          <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15012838/v2">Read on ChemRxiv ↗</a>
+          <a href="https://www.alphaxiv.org/pdf/2611.geometry-molecular-generation-tutorial" aria-label="Original molecular generation tutorial on alphaXiv">alphaXiv PDF (original)</a>
+        </div>
+      </div>
+      <figure>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 162" role="img" aria-labelledby="torsion-title">
+          <title id="torsion-title">Butane’s two gauche and one anti conformations on a circle of dihedral angles</title>
+          <circle cx="102" cy="81" r="54" fill="white" stroke="#7092b3" stroke-width="1.6"/>
+          <path d="M48 81H156 M102 81L129 34.235 M102 81L129 127.765" stroke="#abc2d7" stroke-width="1.3" stroke-dasharray="3 3" fill="none"/>
+          <path d="M102 81h23A23 23 0 0 0 113.5 61.08Z" fill="#ceeae5"/>
+          <path d="M102 81L129 34.235" fill="none" stroke="#118278" stroke-width="2"/>
+          <g stroke="white" stroke-width="1.5">
+            <circle cx="48" cy="81" r="6" fill="#326799"/>
+            <circle cx="129" cy="34.235" r="6" fill="#118278"/>
+            <circle cx="129" cy="127.765" r="6" fill="#118278"/>
+          </g>
+          <circle cx="102" cy="81" r="2.6" fill="#254256"/>
+          <g font-size="13" fill="#254256">
+            <text x="39" y="85" text-anchor="end">180°</text>
+            <text x="139" y="32">+60°</text><text x="139" y="139">−60°</text>
+            <text x="163" y="85">0°</text>
+          </g>
+        </svg>
+        <figcaption>Butane’s staggered conformations</figcaption>
+      </figure>
+    </article>
+  </main>
+  <footer>
+    <nav aria-label="Related pages">
+      <a href="../#research">← Back to research</a>
+      <a href="https://amirmmhosseini.substack.com/">More on Substack ↗</a>
+    </nav>
+  </footer>
+</body>
+</html>

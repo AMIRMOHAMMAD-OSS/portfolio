@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Amir Mohammad MohammadHosseini’s work on protein phase separation, nonribosomal peptide synthetases, and host-specific codon optimization.">
+  <meta name="description" content="Amir Mohammad MohammadHosseini’s work on protein phase separation, nonribosomal peptide synthetases, and host-specific codon optimization, with tutorials on molecular and crystal geometry.">
   <title>Amir Mohammad MohammadHosseini</title>
   <style>
     :root { color-scheme: light; }
@@ -33,6 +33,11 @@
     article + article { margin-top: 24px; }
     .note { color: #555; }
     .links { margin-top: 7px; }
+    #research > article + article { margin-top: 32px; }
+    #research h3 { font-size: 19px; }
+    #research p + p:not(.note) { margin-top: 12px; }
+    #research .links { margin-top: 10px; }
+    :target { scroll-margin-top: 18px; }
     #phaseek-poster { display: none; margin: 12px 0 0; }
     #phaseek-poster:target { display: block; }
     #phaseek-poster img { display: block; width: 100%; height: auto; }
@@ -49,12 +54,16 @@
     <nav aria-label="Profile and sections">
       <a href="https://github.com/AMIRMOHAMMAD-OSS">GitHub</a>
       <a href="#research">Research</a>
+      <a href="writing/">Posts and tutorials</a>
       <a href="#other-projects">Other projects</a>
     </nav>
     <p>I study biotechnology at the University of Tehran and work with the
       <a href="https://lcqb.fr/">Pandi Lab</a> at Sorbonne Université and Inserm.
       My research focuses on protein phase separation, the compatibility of engineered
       nonribosomal peptide synthetases, and host-specific codon optimization.</p>
+    <p id="writing">My <a href="writing/">posts and tutorials</a> explore the mathematics of
+      generative models. They include a <a href="writing/#crystal-geometry">post on MaGe and crystal geometry</a>
+      and a <a href="writing/#molecular-generation">review of molecular generation</a>.</p>
   </header>
 
   <main>
@@ -62,10 +71,18 @@
       <h2 id="research-heading">Selected research</h2>
       <article>
         <h3 id="phaseek">Phaseek</h3>
-        <p>We combined a Transformer with physicochemical graph features to predict
-          liquid–liquid phase separation from protein sequence and identify the residues
-          that drive it. We then used the model to design peptide tags. When fused
-          to superfolder GFP, 70% of the tested tags induced phase separation in vivo.</p>
+        <p>My first research project began with a question about how proteins form
+          condensates inside cells. Given only a protein’s amino acid sequence, could we predict
+          which regions drive liquid–liquid phase separation?</p>
+        <p>During my internship with Dr. Amir Pandi and Prof. Ariel Lindner at Inserm
+          and Sorbonne Université, I helped develop Phaseek. We combined a Transformer
+          with graph representations of the physicochemical properties of amino acids.
+          The model scores both whole proteins and individual residues. We tested whether
+          it could distinguish mutations known to strengthen phase separation from those
+          known to weaken it.</p>
+        <p>I then used Phaseek to design short peptide tags. When fused to superfolder
+          GFP, 14 of the 20 tags (70%) induced condensate formation in <em>E. coli</em>.
+          I share first authorship of the preprint with Hossein Teimouri.</p>
         <p class="note">A. M. MohammadHosseini, H. Teimouri, A. M. Cheraghali, et al.
           “A hybrid model for multiscale prediction and generation of phase separating
           protein regions.” bioRxiv, 2025.</p>
@@ -89,7 +106,6 @@
           <figcaption>WSS 2026 presenters · Hossein Teimouri and Amir M. MohammadHosseini
             <div class="links">
               <a href="posters/Phaseek_WSS_poster_A1.pdf">[Full poster (PDF)]</a>
-              <a href="posters/phaseek-earlier.webp">[Earlier poster]</a>
               <a href="#phaseek">[Close preview]</a>
             </div>
           </figcaption>
@@ -97,26 +113,48 @@
       </article>
 
       <article>
-        <h3>NeurALPS</h3>
-        <p>We trained NeurALPS on natural nonribosomal peptide synthetases to score
-          engineered assembly lines and individual domains. The model reconstructs
-          masked domain and linker embeddings using local self-attention and gated
-          cross-attention to learned global tokens. We evaluated its scores against experimental peptide detection in three
-          datasets of engineered constructs and are testing new designs with
-          <a href="https://www.mpi-marburg.mpg.de/bode">Helge Bode’s group</a>.</p>
+        <h3 id="neuralps">NeurALPS</h3>
+        <p>Nonribosomal peptide synthetases (NRPSs) are large enzymes that assemble
+          peptides one building block at a time. Two modules can each work in their
+          original assembly lines yet fail to produce the expected peptide when combined.
+          I wanted to know whether we could learn what makes modules compatible from
+          the sequences of naturally occurring NRPSs.</p>
+        <p>We had thousands of natural assembly lines but few documented examples of
+          unsuccessful combinations. This led me to develop NeurALPS as a self-supervised
+          model. I represented each assembly line as a hierarchy of domains, linkers and
+          modules. The model learns to reconstruct masked parts from their immediate
+          neighbors and the wider assembly, allowing us to score compatibility at the
+          level of individual domains and entire assembly lines.</p>
+        <p>We evaluated NeurALPS without fine-tuning on three datasets totaling 494
+          engineered assembly lines. We used experimental detection of the expected
+          peptide as the measure of activity. The model achieved AUROCs of 0.70, 0.82
+          and 0.91 on the three datasets. With
+          <a href="https://www.mpi-marburg.mpg.de/bode">Prof. Helge Bode’s group</a>
+          at the Max Planck Institute for Terrestrial Microbiology, we then screened
+          42,875 designs and selected candidates for experimental testing.</p>
         <div class="links">
           <a href="https://github.com/AMIRMOHAMMAD-OSS/NeurALPS-v2" aria-label="NeurALPS code">[Code]</a>
         </div>
       </article>
 
       <article>
-        <h3>CodonTransformer2</h3>
-        <p>We curated approximately 150 million coding sequences from 26,678 organisms
-          and trained a species-conditioned ModernBERT to predict synonymous codon usage.
-          Amino-acid-specific mask tokens preserve the protein sequence, while learned
-          host embeddings condition codon prediction on the target organism.</p>
+        <h3 id="codontransformer2">CodonTransformer2</h3>
+        <p>Building on the success of
+          <a href="https://doi.org/10.1038/s41467-025-58588-7">CodonTransformer</a>,
+          which learned codon preferences across 164 organisms, I joined the Pandi group’s
+          effort to extend host-specific codon optimization to thousands of species.</p>
+        <p>Several codons can encode the same amino acid, and different organisms use
+          them at different frequencies. We curated nearly 200 million coding sequences
+          from 26,678 organisms. I worked on training a ModernBERT model on the Jean Zay
+          supercomputer to predict synonymous codons. Each time we mask a codon, we
+          retain the amino acid it encodes and give the model a learned representation
+          of the host organism.</p>
+        <p>One question I explored was how much the model relied on the identity of the
+          host. On held-out sequences, specifying the correct host improved predictions
+          most when the model saw only the amino acid sequence. The benefit was smaller
+          when it could also see some of the original codons.</p>
         <div class="links">
-          <a href="https://github.com/dansuissa/CodonTransformerV2" aria-label="CodonTransformer2 code">[Code]</a>
+          <a href="https://github.com/synbai/CodonTransformerV2" aria-label="CodonTransformer2 code on Synbai">[Code]</a>
           <a href="https://github.com/Adibvafa/CodonTransformer">[Original CodonTransformer]</a>
         </div>
       </article>
