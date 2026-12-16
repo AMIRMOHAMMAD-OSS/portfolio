@@ -25,17 +25,21 @@
     a:hover { color: #123a60; }
     a:focus-visible { outline: 2px solid #285e91; outline-offset: 3px; }
     header > p { margin-top: 14px; }
-    nav, .links, .note { font-size: 14px; }
+    nav, .links, .phaseek-notes { font-size: 14px; }
     nav, .links { display: flex; flex-wrap: wrap; gap: 3px 14px; }
     nav a, .links a { text-decoration: none; }
     nav a:hover, .links a:hover { text-decoration: underline; }
     main section { margin-top: 26px; padding-top: 22px; border-top: 1px solid #d8d8d8; }
     article + article { margin-top: 24px; }
-    .note { color: #555; }
+    .phaseek-notes { margin: 16px 0; padding-left: 1.35em; color: #494949; list-style: disc; }
+    .phaseek-notes li { padding-left: 4px; }
+    .phaseek-notes li + li { margin-top: 12px; }
+    .phaseek-notes li::marker { color: #285e91; }
+    .phaseek-notes strong { display: block; margin-bottom: 2px; color: #222; }
     .links { margin-top: 7px; }
     #research > article + article { margin-top: 32px; }
     #research h3 { font-size: 19px; }
-    #research p + p:not(.note) { margin-top: 12px; }
+    #research p + p { margin-top: 12px; }
     #research .links { margin-top: 10px; }
     :target { scroll-margin-top: 18px; }
     #phaseek-poster { display: none; margin: 12px 0 0; }
@@ -83,14 +87,25 @@
         <p>I then used Phaseek to design short peptide tags. When fused to superfolder
           GFP, 14 of the 20 tags (70%) induced condensate formation in <em>E. coli</em>.
           I share first authorship of the preprint with Hossein Teimouri.</p>
-        <p class="note">A. M. MohammadHosseini, H. Teimouri, A. M. Cheraghali, et al.
-          “A hybrid model for multiscale prediction and generation of phase separating
-          protein regions.” bioRxiv, 2025.</p>
-        <p class="note">Licensed by Inserm Transfert for non-commercial research use.
-          European patent application EP26300824.5 covers phase-separating peptide generation.</p>
-        <p class="note">Accepted for poster presentation at the
-          <a href="https://wss-sharif.com/poster-session">11th Winter Seminar Series (WSS)</a>,
-          Sharif University of Technology, Tehran, <time datetime="2026-12-17">17 December 2026</time>.</p>
+        <ul class="phaseek-notes">
+          <li>
+            <strong>Preprint</strong>
+            A. M. MohammadHosseini, H. Teimouri, A. M. Cheraghali, et al.
+            “A hybrid model for multiscale prediction and generation of phase separating
+            protein regions.” bioRxiv, 2025.
+          </li>
+          <li>
+            <strong>License and patent</strong>
+            Licensed by Inserm Transfert for non-commercial research use.
+            European patent application EP26300824.5 covers phase-separating peptide generation.
+          </li>
+          <li>
+            <strong>Poster presentation</strong>
+            Accepted for poster presentation at the
+            <a href="https://wss-sharif.com/poster-session">11th Winter Seminar Series (WSS)</a>,
+            Sharif University of Technology, Tehran, <time datetime="2026-12-17">17 December 2026</time>.
+          </li>
+        </ul>
         <div class="links">
           <a href="https://doi.org/10.1101/2025.01.27.635039">[Preprint]</a>
           <a href="https://github.com/AMIRMOHAMMAD-OSS/Phaseek" aria-label="Phaseek code">[Code]</a>
