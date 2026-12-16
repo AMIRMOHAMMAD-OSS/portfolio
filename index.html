@@ -75,12 +75,12 @@
       <h2 id="research-heading">Selected research</h2>
       <article>
         <h3 id="phaseek">Phaseek</h3>
-        <p>My first research project began with a question about how proteins form
-          condensates inside cells. Given only a protein’s amino acid sequence, could we predict
-          which regions drive liquid–liquid phase separation?</p>
         <p>During my internship with Dr. Amir Pandi and Prof. Ariel Lindner at Inserm
-          and Sorbonne Université, I helped develop Phaseek. We combined a Transformer
-          with graph representations of the physicochemical properties of amino acids.
+          and Sorbonne Université, I helped develop Phaseek, a model that predicts
+          a protein’s propensity for liquid–liquid phase separation from its amino
+          acid sequence.</p>
+        <p>We combined a Transformer with graph representations of the physicochemical
+          properties of amino acids.
           The model scores both whole proteins and individual residues. We tested whether
           it could distinguish mutations known to strengthen phase separation from those
           known to weaken it.</p>
@@ -132,12 +132,11 @@
         <p>Nonribosomal peptide synthetases (NRPSs) are large enzymes that assemble
           peptides one building block at a time. Two modules can each work in their
           original assembly lines yet fail to produce the expected peptide when combined.
-          I wanted to know whether we could learn what makes modules compatible from
-          the sequences of naturally occurring NRPSs.</p>
+          I developed NeurALPS to assess the compatibility of these modules.</p>
         <p>We had thousands of natural assembly lines but few documented examples of
-          unsuccessful combinations. This led me to develop NeurALPS as a self-supervised
-          model. I represented each assembly line as a hierarchy of domains, linkers and
-          modules. The model learns to reconstruct masked parts from their immediate
+          unsuccessful combinations. I used self-supervised learning to train NeurALPS
+          on the sequences of naturally occurring NRPSs. I represented each assembly
+          line as a hierarchy of domains, linkers and modules. The model learns to reconstruct masked parts from their immediate
           neighbors and the wider assembly, allowing us to score compatibility at the
           level of individual domains and entire assembly lines.</p>
         <p>We evaluated NeurALPS without fine-tuning on three datasets totaling 494
@@ -164,8 +163,8 @@
           supercomputer to predict synonymous codons. Each time we mask a codon, we
           retain the amino acid it encodes and give the model a learned representation
           of the host organism.</p>
-        <p>One question I explored was how much the model relied on the identity of the
-          host. On held-out sequences, specifying the correct host improved predictions
+        <p>I evaluated the effect of host identity on codon prediction using held-out
+          sequences. Specifying the correct host improved predictions
           most when the model saw only the amino acid sequence. The benefit was smaller
           when it could also see some of the original codons.</p>
         <div class="links">
